@@ -22,7 +22,7 @@ public class UserWebController {
 
     @GetMapping
     public String listUsers(Model model) {
-        ResponseEntity<Object> response = userService.findAll(null);
+        ResponseEntity<Object> response = userService.findAll(null, null);
         Object responseBody = response.getBody();
 
         if (responseBody == null) {
@@ -55,7 +55,7 @@ public class UserWebController {
 
     @PostMapping("/update/{id}")
     public String updateUser(@PathVariable String id, @ModelAttribute User user) {
-        userService.updateUser(id, user);
+        userService.update(id, user);
         return "redirect:/web/users";
     }
 

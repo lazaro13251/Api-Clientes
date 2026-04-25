@@ -15,6 +15,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -24,7 +25,7 @@ import lombok.NonNull;
 /**
  * Class User
  */
-@Document(collection = "usersTest")
+@Document(collection = "users")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -40,41 +41,33 @@ public class User {
   @NotBlank(message = "El nombre no puede estar vacío")
   private String name;
 
-  @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-  @NotBlank(message = "El apellido paterno no puede estar vacío")
   private String lastName1;
-
-  @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-  @NotBlank(message = "El apellido materno no puede estar vacío")
   private String lastName2;
+  private String birthDate;
 
-  @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-  @NotNull(message = "La fecha de nacimiento no puede ser nula")
-  @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
-  @org.springframework.format.annotation.DateTimeFormat(pattern = "yyyy-MM-dd")
-  private LocalDate birthDate;
-
+  @NotBlank(message = "El teléfono no puede estar vacío")
+  @Pattern(regexp = "^(\\+\\d{1,3}[- ]?)?\\d{10}$", message = "El teléfono debe ser de 10 dígitos y puede incluir código de país")
   private String phone;
 
   @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
   @NotBlank(message = "La contraseña no puede estar vacía")
-  @Size(min = 8, message = "La contraseña debe tener al menos 8 caracteres")
   private String password;
 
   @Indexed(unique = true)
+  @Pattern(regexp = "^[A-Z&Ñ]{3,4}\\d{6}[A-Z0-9]{3}$", message = "El tax_id debe tener formato RFC válido")
   @Field("tax_id")
+  @JsonProperty("tax_id")
   private String taxId;
 
-
-  @CreatedDate
   @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy HH:mm")
   @Field("created_at")
-  private LocalDateTime created_at;
-
-  @LastModifiedDate
-  @JsonIgnore
-  @Field("updated_at")
-  private LocalDateTime update_at;
+  @JsonProperty("created_at")
+  private String createdAt;
 
   private List<Address> addresses;
+
+  public void setCreatedAtWithZone(String zoneId) {
+    java.time.ZonedDateTime now = java.time.ZonedDateTime.now(java.time.ZoneId.of(zoneId));
+    this.createdAt = now.format(java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
+  }
 }

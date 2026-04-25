@@ -57,10 +57,10 @@
                         <div th:text="${registered}"></div>
                     </div>
 
-                    <form th:action="@{/login}" th:object="${authRequest}" method="post">
+                    <form th:action="@{/web/login}" th:object="${authRequest}" method="post">
                         <div class="form-floating mb-4">
-                            <input type="email" class="form-control rounded-pill px-4" id="email" th:field="*{email}" placeholder="Correo" required>
-                            <label for="email" class="ms-2">Correo Electrónico</label>
+                            <input type="text" class="form-control rounded-pill px-4" id="taxId" th:field="*{taxId}" placeholder="RFC" required>
+                            <label for="taxId" class="ms-2">RFC (Tax ID)</label>
                         </div>
                         <div class="form-floating mb-4">
                             <input type="password" class="form-control rounded-pill px-4" id="password" th:field="*{password}" placeholder="Contraseña" required>
@@ -71,7 +71,7 @@
                             <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm mb-3">
                                 Iniciar Sesión <i class="fa-solid fa-arrow-right-to-bracket ms-2"></i>
                             </button>
-                            <a href="/register" class="btn btn-outline-secondary btn-lg rounded-pill fw-bold shadow-sm">
+                            <a href="/web/register" class="btn btn-outline-secondary btn-lg rounded-pill fw-bold shadow-sm">
                                 Crear Nueva Cuenta <i class="fa-solid fa-user-plus ms-2"></i>
                             </a>
                         </div>

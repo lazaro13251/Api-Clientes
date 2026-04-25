@@ -24,15 +24,17 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final UserDetailsService userDetailsService;
+    private final com.example.demo.security.AesPasswordEncoder aesPasswordEncoder;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+        return aesPasswordEncoder;
     }
 
     @Bean
     public AuthenticationProvider authenticationProvider() {
-        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userDetailsService);
+        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
+        authProvider.setUserDetailsService(userDetailsService);
         authProvider.setPasswordEncoder(passwordEncoder());
         return authProvider;
     }
@@ -47,7 +49,7 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login", "/register", "/api/v1/auth/login", "/css/**", "/js/**", "/webjars/**").permitAll()
+                .requestMatchers("/login", "/register", "/web/**", "/users/**", "/swagger-ui/**", "/v3/api-docs/**", "/css/**", "/js/**", "/webjars/**").permitAll()
                 .anyRequest().authenticated()
             )
             .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -57,7 +59,7 @@ public class SecurityConfig {
                 .authenticationEntryPoint((request, response, authException) -> {
                     // Si no esta autenticado y la petición es a /web/..., redirigir al login
                     if (request.getRequestURI().startsWith("/web/")) {
-                        response.sendRedirect("/login");
+                        response.sendRedirect("/web/login");
                     } else {
                         // Para API, enviar 401
                         response.sendError(jakarta.servlet.http.HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");

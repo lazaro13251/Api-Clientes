@@ -24,7 +24,7 @@
                     <div class="col-12">
                         <div class="form-floating mb-3">
                             <input type="text" class="form-control" id="name" th:field="*{name}" placeholder="Nombre" required>
-                            <label for="name">Nombre</label>
+                            <label for="name">Nombre(s)</label>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -41,25 +41,31 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-floating mb-3">
+                            <input type="date" class="form-control" id="birthDate" th:field="*{birthDate}" required>
+                            <label for="birthDate">Fecha de Nacimiento</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
                             <input type="email" class="form-control" id="email" th:field="*{email}" placeholder="Email" required>
                             <label for="email">Correo Electrónico</label>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="phone" th:field="*{phone}" placeholder="Teléfono">
+                            <input type="text" class="form-control" id="phone" th:field="*{phone}" placeholder="Teléfono" required>
                             <label for="phone">Teléfono</label>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-floating mb-3">
-                            <input type="date" class="form-control" id="birthDate" th:field="*{birthDate}" required>
-                            <label for="birthDate">Fecha de Nacimiento</label>
+                            <input type="text" class="form-control" id="taxId" th:field="*{taxId}" placeholder="RFC">
+                            <label for="taxId">RFC (Dejar en blanco para autocalcular)</label>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-floating mb-4">
-                            <input type="password" class="form-control" id="password" th:field="*{password}" placeholder="Contraseña" required minlength="8">
+                            <input type="password" class="form-control" id="password" th:field="*{password}" placeholder="Contraseña" required>
                             <label for="password">Contraseña</label>
                         </div>
                     </div>

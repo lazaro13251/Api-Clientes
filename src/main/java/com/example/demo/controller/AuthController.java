@@ -1,33 +1,41 @@
 package com.example.demo.controller;
 
-import com.example.demo.security.AuthRequest;
-import com.example.demo.security.AuthResponse;
-import com.example.demo.security.JwtService;
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+import com.example.demo.service.EncryptionService;
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/auth")
+@RequestMapping("/login")
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
-    private final UserDetailsService userDetailsService;
-    private final JwtService jwtService;
+    private final UserRepository userRepository;
+    private final EncryptionService encryptionService;
 
-    @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest request) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
-        );
-        final UserDetails userDetails = userDetailsService.loadUserByUsername(request.getEmail());
-        final String token = jwtService.generateToken(userDetails);
+    @PostMapping
+    public ResponseEntity<Object> login(@RequestBody LoginRequest request) {
+        return userRepository.findByTaxId(request.getTaxId())
+                .map(user -> {
+                    String decryptedPassword = encryptionService.decrypt(user.getPassword());
+                    if (decryptedPassword.equals(request.getPassword())) {
+                        return ResponseEntity.ok((Object) "Login successful");
+                    }
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body((Object) "Invalid credentials");
+                })
+                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).body((Object) "User not found"));
+    }
 
-        return ResponseEntity.ok(AuthResponse.builder().token(token).build());
+    @Data
+    public static class LoginRequest {
+        private String taxId;
+        private String password;
     }
 }

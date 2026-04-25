@@ -24,7 +24,7 @@
                     <a href="/web/users/new" class="btn btn-success rounded-pill shadow-sm me-2">
                         <i class="fa-solid fa-user-plus me-1"></i> Añadir Usuario
                     </a>
-                    <a href="/logout" class="btn btn-outline-danger rounded-pill shadow-sm">
+                    <a href="/web/logout" class="btn btn-outline-danger rounded-pill shadow-sm">
                         <i class="fa-solid fa-arrow-right-from-bracket me-1"></i> Salir
                     </a>
                 </div>
@@ -45,7 +45,7 @@
                     <tbody>
                     <tr th:each="user : ${users}">
                         <td th:text="${user.id}"></td>
-                        <td class="fw-semibold text-dark" th:text="${user.name + ' ' + (user.lastName1 != null ? user.lastName1 : '') + ' ' + (user.lastName2 != null ? user.lastName2 : '')}"></td>
+                        <td class="fw-semibold text-dark" th:text="${user.name}"></td>
                         <td th:text="${user.email}"></td>
                         <td th:text="${user.phone}"></td>
                         <td th:text="${user.taxId}"></td>

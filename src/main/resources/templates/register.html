@@ -50,7 +50,7 @@
                         <div th:text="${error}"></div>
                     </div>
 
-                    <form th:action="@{/register}" th:object="${user}" method="post">
+                    <form th:action="@{/web/register}" th:object="${user}" method="post">
                         <div class="row g-3">
                             <div class="col-12">
                                 <div class="form-floating mb-2">
@@ -72,25 +72,31 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating mb-2">
+                                    <input type="date" class="form-control rounded-pill px-4" id="birthDate" th:field="*{birthDate}" required>
+                                    <label for="birthDate" class="ms-2">Fecha de Nacimiento</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-2">
                                     <input type="email" class="form-control rounded-pill px-4" id="email" th:field="*{email}" placeholder="Email" required>
                                     <label for="email" class="ms-2">Correo Electrónico</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating mb-2">
-                                    <input type="text" class="form-control rounded-pill px-4" id="phone" th:field="*{phone}" placeholder="Teléfono">
+                                    <input type="text" class="form-control rounded-pill px-4" id="phone" th:field="*{phone}" placeholder="Teléfono" required>
                                     <label for="phone" class="ms-2">Teléfono</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating mb-2">
-                                    <input type="date" class="form-control rounded-pill px-4" id="birthDate" th:field="*{birthDate}" required>
-                                    <label for="birthDate" class="ms-2">Fecha de Nacimiento</label>
+                                    <input type="text" class="form-control rounded-pill px-4" id="taxId" th:field="*{taxId}" placeholder="RFC">
+                                    <label for="taxId" class="ms-2">RFC (Opcional - Se autocalcula)</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating mb-3">
-                                    <input type="password" class="form-control rounded-pill px-4" id="password" th:field="*{password}" placeholder="Contraseña" required minlength="8">
+                                    <input type="password" class="form-control rounded-pill px-4" id="password" th:field="*{password}" placeholder="Contraseña" required>
                                     <label for="password" class="ms-2">Contraseña</label>
                                 </div>
                             </div>
@@ -100,7 +106,7 @@
                             <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm mb-3">
                                 Regístrate <i class="fa-solid fa-check ms-2"></i>
                             </button>
-                            <a href="/login" class="btn btn-outline-secondary btn-lg rounded-pill fw-bold shadow-sm">
+                            <a href="/web/login" class="btn btn-outline-secondary btn-lg rounded-pill fw-bold shadow-sm">
                                 <i class="fa-solid fa-arrow-left me-2"></i> Volver al Login
                             </a>
                         </div>

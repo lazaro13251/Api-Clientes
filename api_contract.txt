@@ -1,0 +1,84 @@
+# API CONTRACT - CHAKRAY CONSULTING (USERS API)
+
+Base URL: http://localhost:8080
+
+## 1. List Users
+GET /users?sortedBy=[attribute]&filter=[attribute]+[operator]+[value]
+
+### Examples:
+# Get all users sorted by email
+curl -X GET "http://localhost:8080/users?sortedBy=email"
+
+# Filter users where name contains "user"
+curl -X GET "http://localhost:8080/users?filter=name+co+user"
+
+# Filter users where email ends with "mail.com"
+curl -X GET "http://localhost:8080/users?filter=email+ew+mail.com"
+
+# Filter users where phone starts with "555"
+curl -X GET "http://localhost:8080/users?filter=phone+sw+555"
+
+# Filter users where tax_id is equal to "AARR990101XXX"
+curl -X GET "http://localhost:8080/users?filter=tax_id+eq+AARR990101XXX"
+
+---
+
+## 2. Create User
+POST /users
+
+### Example:
+curl -X POST http://localhost:8080/users \
+-H "Content-Type: application/json" \
+-d '{
+  "email": "newuser@mail.com",
+  "name": "New User",
+  "phone": "+52 5512345678",
+  "password": "mypassword123",
+  "tax_id": "GOMP810101XYZ",
+  "addresses": [
+    {
+      "id": 1,
+      "name": "home",
+      "street": "Avenue 123",
+      "country_code": "MX"
+    }
+  ]
+}'
+
+---
+
+## 3. Update User (Partial)
+PATCH /users/{id}
+
+### Example:
+curl -X PATCH http://localhost:8080/users/UUID-HERE \
+-H "Content-Type: application/json" \
+-d '{"name": "Updated Name"}'
+
+---
+
+## 4. Delete User
+DELETE /users/{id}
+
+### Example:
+curl -X DELETE http://localhost:8080/users/UUID-HERE
+
+---
+
+## 5. Login
+POST /login
+
+### Example:
+curl -X POST http://localhost:8080/login \
+-H "Content-Type: application/json" \
+-d '{
+  "taxId": "AARR990101XXX",
+  "password": "7c4a8d09ca3762af61e59520943dc26494f8941b"
+}'
+
+---
+Notes:
+- Passwords are stored using AES256 and are not returned in responses.
+- `created_at` follows Madagascar time zone (EAT, UTC+3) as configured in properties.
+- `tax_id` must follow RFC format (Mex).
+- `phone` must be 10 digits (plus optional country code).

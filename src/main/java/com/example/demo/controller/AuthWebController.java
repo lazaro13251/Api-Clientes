@@ -28,38 +28,38 @@ public class AuthWebController {
     private final JwtService jwtService;
     private final UserService userService;
 
-    @GetMapping("/register")
+    @GetMapping("/web/register")
     public String showRegisterForm(Model model) {
         model.addAttribute("user", new User());
         return "register";
     }
 
-    @PostMapping("/register")
+    @PostMapping("/web/register")
     public String registerUser(@ModelAttribute User user, RedirectAttributes redirectAttributes) {
         try {
             userService.save(user);
             redirectAttributes.addFlashAttribute("registered", "Cuenta creada exitosamente. Ahora puedes iniciar sesión.");
-            return "redirect:/login";
+            return "redirect:/web/login";
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Error al crear la cuenta. Inténtalo de nuevo.");
-            return "redirect:/register";
+            return "redirect:/web/register";
         }
     }
 
-    @GetMapping("/login")
+    @GetMapping("/web/login")
     public String showLoginForm(Model model) {
         model.addAttribute("authRequest", new AuthRequest());
         return "login";
     }
 
-    @PostMapping("/login")
+    @PostMapping("/web/login")
     public String login(@ModelAttribute AuthRequest request, HttpServletResponse response, RedirectAttributes redirectAttributes) {
         try {
             authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+                    new UsernamePasswordAuthenticationToken(request.getTaxId(), request.getPassword())
             );
 
-            final UserDetails userDetails = userDetailsService.loadUserByUsername(request.getEmail());
+            final UserDetails userDetails = userDetailsService.loadUserByUsername(request.getTaxId());
             final String token = jwtService.generateToken(userDetails);
 
             // Crear cookie con el JWT
@@ -73,11 +73,11 @@ public class AuthWebController {
 
         } catch (AuthenticationException e) {
             redirectAttributes.addFlashAttribute("error", "Credenciales inválidas. Inténtalo de nuevo.");
-            return "redirect:/login";
+            return "redirect:/web/login";
         }
     }
 
-    @GetMapping("/logout")
+    @GetMapping("/web/logout")
     public String logout(HttpServletResponse response) {
         // Eliminar cookie
         Cookie cookie = new Cookie("jwt", null);
@@ -86,6 +86,6 @@ public class AuthWebController {
         cookie.setMaxAge(0);
         response.addCookie(cookie);
 
-        return "redirect:/login?logout";
+        return "redirect:/web/login?logout";
     }
 }
