@@ -5,11 +5,12 @@ import com.example.demo.model.User;
 
 public class UserUtils {
 
-    /**
-     * Calculate RFC
-     * @param user
-     * @return
-     */
+  /**
+   * Calculate RFC
+   * 
+   * @param user
+   * @return
+   */
   public static String calculateRFC(User user) {
     String name = user.getName().trim().toUpperCase();
     String lastName1 = user.getLastName1().trim().toUpperCase();
@@ -23,19 +24,19 @@ public class UserUtils {
       rfcBuilder.append(lastName1.substring(0, 2));
     } else {
       rfcBuilder.append(lastName1);
-      rfcBuilder.append("X"); // Padding
+      rfcBuilder.append("X");
     }
 
     if (!lastName2.isEmpty()) {
       rfcBuilder.append(lastName2.charAt(0));
     } else {
-      rfcBuilder.append("X"); // Padding
+      rfcBuilder.append("X");
     }
 
     if (!name.isEmpty()) {
       rfcBuilder.append(name.charAt(0));
     } else {
-      rfcBuilder.append("X"); // Padding
+      rfcBuilder.append("X");
     }
 
     rfcBuilder.append(formattedDate);

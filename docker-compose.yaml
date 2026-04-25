@@ -8,22 +8,23 @@ services:
             MONGO_INITDB_ROOT_PASSWORD: password123
             MONGO_INITDB_DATABASE: base_pruebas
         ports:
-            - "27018:27017"
+            - "27017:27017"
         volumes:
             - mongo_data:/data/db
 
-    app:
-        build: .
-        container_name: springboot_app
-        restart: always
-        ports:
-            - "8080:8080"
-        depends_on:
-            - mongodb
-        environment:
-            # Sobrescribe la URI de MongoDB para conectarse al contenedor interno en lugar del localhost
-            - SPRING_DATA_MONGODB_URI=mongodb://admin:password123@mongodb:27017/base_pruebas?authSource=admin
-            - SPRING_MONGODB_URI=mongodb://admin:password123@mongodb:27017/base_pruebas?authSource=admin
+#     app:
+#         build: .
+#         container_name: springboot_app
+#         restart: always
+#         ports:
+#             - "8080:8080"
+#         depends_on:
+#             - mongodb
+#         labels:
+#             - "org.springframework.boot.ignore=true"
+#         environment:
+#             - SPRING_DATA_MONGODB_URI=mongodb://admin:password123@mongodb:27017/base_pruebas?authSource=admin
+#             - SPRING_MONGODB_URI=mongodb://admin:password123@mongodb:27017/base_pruebas?authSource=admin
 
 volumes:
     mongo_data:
