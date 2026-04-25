@@ -1,0 +1,16 @@
+services:
+    mongodb:
+        image: mongo:latest
+        container_name: mongodb_pruebas
+        restart: always
+        environment:
+            MONGO_INITDB_ROOT_USERNAME: admin
+            MONGO_INITDB_ROOT_PASSWORD: password123
+            MONGO_INITDB_DATABASE: base_pruebas
+        ports:
+            - "27018:27017"
+        volumes:
+            - mongo_data:/data/db
+
+volumes:
+    mongo_data:
